@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:training_flutter/cart_page.dart';
-import 'package:training_flutter/cartprovider.dart';
 import 'package:training_flutter/pay_ment.dart';
 import 'cart.dart';
 import 'package:training_flutter/product_item.dart';

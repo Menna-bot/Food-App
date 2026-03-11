@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:training_flutter/bloc/product_state_cubit.dart';
 import 'package:training_flutter/cart_page.dart';
 import 'package:training_flutter/product_item.dart';
 class Cart extends StatelessWidget {
@@ -29,7 +31,6 @@ class Cart extends StatelessWidget {
           Image.asset(product?.image??'',fit: BoxFit.cover,),
             ),
           ),
-
           Row(
             children: [
               SizedBox(width: 10,),
@@ -41,7 +42,7 @@ class Cart extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              cards(text: '4.8', i:Icons.star,c:Colors.yellow, des:'128 recievers'),
+              cards(text: '4.8', i:Icons.star,c:Colors.yellow, des:'128 receivers'),
               cards(text: '20', i: Icons.access_time,c:Colors.red, des: 'Mins'),
               cards(text: '350', i: Icons.local_fire_department,c: Colors.red, des: 'KCAL'),
               ]
@@ -51,7 +52,7 @@ class Cart extends StatelessWidget {
            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('Description',style: TextStyle(fontSize: 25,fontWeight: FontWeight.w900),),
-              Text('A Succeful flame_grilled Angus beef any word any way '
+              Text('A Successful flame_grilled Angus beef any word any way '
                   'part'),
               Text('See More',style: TextStyle(color: Colors.red,fontWeight: FontWeight.bold,fontSize: 15),overflow:TextOverflow.ellipsis,maxLines: 1,)
             ],
@@ -65,7 +66,7 @@ class Cart extends StatelessWidget {
                 spacing: 20,
                 children: [
               minicards(stext: 'Beef Party'),
-              minicards(stext: 'chedder'),
+              minicards(stext: 'cheddar'),
               ],),
               SizedBox(height: 5,),
               Row(
@@ -94,12 +95,16 @@ class Cart extends StatelessWidget {
             ),
             child: GestureDetector(
               onTap:(){
-                Navigator.push(context,
-                  MaterialPageRoute(builder:(context)=>CartPage(item: product,)
-                  ),
-                );
-    },
-              child:Center(child: Text('Add To Cart',style: TextStyle(color: Colors.white,fontSize: 20,fontWeight: FontWeight.w800),),),
+    if (product != null) {
+    context.read<ProductStateCubit>().addProduct(product!);
+    Navigator.push(
+    context,
+    MaterialPageRoute(
+    builder: (context) => CartPage(item: product),
+    ),
+    );
+    }
+    }, child:Center(child: Text('Add To Cart',style: TextStyle(color: Colors.white,fontSize: 20,fontWeight: FontWeight.w800),),),
             ),
           )
         ],

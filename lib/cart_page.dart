@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:training_flutter/bloc/product_state_cubit.dart';
 import 'package:training_flutter/product_item.dart';
 
 class CartPage extends StatefulWidget{
   final ProductItem? item;
-  const CartPage({super.key, this.item});
-
+  const CartPage({super.key,this.item});
   @override
   State<CartPage> createState() => _CartPageState();
 }
-
 class _CartPageState extends State<CartPage> {
   @override
   Widget build(BuildContext context) {
@@ -20,13 +20,25 @@ class _CartPageState extends State<CartPage> {
             'Cart',
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
-          Expanded(
-            child: ListView.builder(
-              itemCount: .length,
-              itemBuilder: (context, index) => Tile(item: model[index]),
-            ),
-          ),
-        ],
+         BlocBuilder<ProductStateCubit,ProductState>(builder: (context,state){
+           if(state is ProductSuccess) {
+             return Expanded(child:ListView.builder(
+               itemCount: state.product.length,
+               itemBuilder: (context,i){
+              return Tile(item: widget.item!);
+               }
+             ) );
+           }
+           if(state is ProductLoading){
+             return Center(
+               child: CircularProgressIndicator(),
+             );
+         }
+             return Center(
+               child: Text('No Product yet'),
+             );
+    }
+         )],
       ),
     );
   }

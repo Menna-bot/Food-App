@@ -1,6 +1,15 @@
 part of 'product_state_cubit.dart';
 
 @immutable
-sealed class ProductStateState {}
+abstract class ProductState {}
+class ProductInitial extends ProductState{}
+class ProductLoading extends ProductState{}
+class ProductSuccess extends ProductState{
+  final List<ProductItem> product;
+  ProductSuccess(this.product);
+}
+class ProductError extends ProductState {
+  final String message;
 
-final class ProductStateInitial extends ProductStateState {}
+  ProductError(this.message);
+}
